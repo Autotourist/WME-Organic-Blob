@@ -7,6 +7,7 @@
 | <a href="https://raw.githubusercontent.com/Autotourist/WME-Organic-Blob/4b1e3cbe02ffaeef9a16b79d5d58990867ead7d5/OB-Example%20of%20a%20place%20and%20JB.png"><img src="https://raw.githubusercontent.com/Autotourist/WME-Organic-Blob/4b1e3cbe02ffaeef9a16b79d5d58990867ead7d5/OB-Example%20of%20a%20place%20and%20JB.png" width="100%"></a> | <a href="https://raw.githubusercontent.com/Autotourist/WME-Organic-Blob/4b1e3cbe02ffaeef9a16b79d5d58990867ead7d5/OB-JB_works.png"><img src="https://raw.githubusercontent.com/Autotourist/WME-Organic-Blob/4b1e3cbe02ffaeef9a16b79d5d58990867ead7d5/OB-JB_works.png" width="100%"></a> |
 | **Place inside a roundabout of any shape** | **Example of working with notes** |
 | <a href="https://raw.githubusercontent.com/Autotourist/WME-Organic-Blob/4b1e3cbe02ffaeef9a16b79d5d58990867ead7d5/OB-RA_inside_place.png"><img src="https://raw.githubusercontent.com/Autotourist/WME-Organic-Blob/4b1e3cbe02ffaeef9a16b79d5d58990867ead7d5/OB-RA_inside_place.png" width="100%"></a> | <a href="https://raw.githubusercontent.com/Autotourist/WME-Organic-Blob/4b1e3cbe02ffaeef9a16b79d5d58990867ead7d5/OB-working%20with%20notes.png"><img src="https://raw.githubusercontent.com/Autotourist/WME-Organic-Blob/4b1e3cbe02ffaeef9a16b79d5d58990867ead7d5/OB-working%20with%20notes.png" width="100%"></a> |
+
 🌐 **Languages:** [English](#english) | [Русский](#русский)
 
 ## English
