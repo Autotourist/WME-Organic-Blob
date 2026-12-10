@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WME Organic Blob
 // @namespace    https://github.com/Autotourist/WME-Organic-Blob
-// @version      2026.07.12
+// @version      2026.12.08.1
 // @license      GPL-3.0-or-later
 // @description  Fit JBs to shape, create POIs, and reshape areas in WME
 // @author       Autotourist
