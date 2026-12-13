@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WME Organic Blob
 // @namespace    https://github.com/Autotourist/WME-Organic-Blob
-// @version      2026.12.08.1
+// @version      2026.12.13.1
 // @license      GPL-3.0-or-later
 // @description  Fit JBs to shape, create POIs, and reshape areas in WME
 // @author       Autotourist
@@ -65,7 +65,8 @@
             disableScript: 'Please disable it to avoid errors.',
             shrinkError: '<b style="color:#d62728">⚠️ Cannot shrink further!</b>',
             errCopy: '<b style="color:#d62728">⚠️ Copy Error</b>',
-            errPaste: '<b style="color:#d62728">⚠️ Paste Error</b>'
+            errPaste: '<b style="color:#d62728">⚠️ Paste Error</b>',
+            moreScripts: 'More scripts by Autotourist ↗'
         },
         ru: {
             tabName: '📦 Organic Blob',
@@ -99,7 +100,8 @@
             disableScript: 'Выключите его, чтобы избежать ошибок.',
             shrinkError: '<b style="color:#d62728">⚠️ Нельзя уменьшить сильнее!</b>',
             errCopy: '<b style="color:#d62728">⚠️ Ошибка копирования</b>',
-            errPaste: '<b style="color:#d62728">⚠️ Ошибка вставки</b>'
+            errPaste: '<b style="color:#d62728">⚠️ Ошибка вставки</b>',
+            moreScripts: 'Другие скрипты от Autotourist ↗'
         }
     };
 
@@ -428,6 +430,32 @@
         statusMessage = document.createElement('div');
         statusMessage.id = 'wme-sb-status';
         body.appendChild(statusMessage);
+
+        // Author profile footer link
+        const authorFooter = document.createElement('div');
+        Object.assign(authorFooter.style, {
+            marginTop: '4px',
+            paddingTop: '10px',
+            borderTop: '1px solid #e0e0e0',
+            textAlign: 'center',
+            fontSize: '11.5px'
+        });
+        const authorLink = document.createElement('a');
+        authorLink.href = lang === 'ru'
+            ? 'https://greasyfork.org/ru/users/1670546-autotourist'
+            : 'https://greasyfork.org/en/users/1670546-autotourist';
+        authorLink.target = '_blank';
+        authorLink.rel = 'noopener noreferrer';
+        authorLink.textContent = t('moreScripts');
+        Object.assign(authorLink.style, {
+            color: '#1e88e5',
+            textDecoration: 'none',
+            fontWeight: '500'
+        });
+        authorLink.addEventListener('mouseenter', () => { authorLink.style.textDecoration = 'underline'; });
+        authorLink.addEventListener('mouseleave', () => { authorLink.style.textDecoration = 'none'; });
+        authorFooter.appendChild(authorLink);
+        body.appendChild(authorFooter);
 
         uiPanel.appendChild(body);
         await mountToSidebar(uiPanel);
