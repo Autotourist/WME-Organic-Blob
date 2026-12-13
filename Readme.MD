@@ -97,9 +97,6 @@ Reshaping a Junction Box is **only possible while creating it — before saving*
 ### 📄 License & Info
 
 * **Author:** Autotourist
-
-* **Version:** `2026.07.12`
-
 * **License:** `GPL-3.0-or-later`
 
 ## Русский
@@ -187,7 +184,4 @@ Reshaping a Junction Box is **only possible while creating it — before saving*
 ### 📄 Лицензия и информация
 
 * **Автор:** Autotourist
-
-* **Версия:** `2026.07.12`
-
 * **Лицензия:** `GPL-3.0-or-later`
