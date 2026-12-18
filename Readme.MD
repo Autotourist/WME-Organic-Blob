@@ -16,7 +16,7 @@
 
 ### 📌 Overview
 
-**WME Organic Blob** is a geometry assistant for the **Waze Map Editor (WME)** built on the official **WME SDK** and **Turf.js**. It adds a dedicated **📦 Organic Blob** tab to the left-side WME scripts panel, automatically displaying contextual tools when you select a supported object. Use it to organically fit Junction Boxes to road geometry, copy/paste JB turn configurations, reshape polygon areas (Venues, Map Comments, School Zones), and generate roundabout POIs in one click.
+**WME Organic Blob** is a geometry assistant for the **Waze Map Editor (WME)** built on the official **WME SDK** and **Turf.js**. It adds a dedicated **📦 Organic Blob** tab to the left-side WME scripts panel, automatically displaying contextual tools when you select a supported object. Use it to organically fit Junction Boxes to road geometry, copy/paste JB turn configurations, reshape polygon areas (Venues, Map Comments, School Zones), smooth Venue corners, and generate roundabout POIs in one click.
 
 ### ✨ Features
 
@@ -41,6 +41,8 @@
   * Automatically trims terminal segment ends for School Zones.
 
   * Automatically assigns the `JUNCTION_INTERCHANGE` category when reshaping interchange Venues.
+
+* **Smooth (Polygon Venues only):** Rounds sharp corners of a selected polygon Venue with a radius of up to `5m`, preserving its overall shape and straight edges.
 
 * **Scale Edges (`➖` Shrink / `➕` Expand):** Uniformly expand or shrink any selected polygon area by a custom distance in meters (step from `0.5m`, default `1m`).
 
@@ -105,7 +107,7 @@ Reshaping a Junction Box is **only possible while creating it — before saving*
 
 ### 📌 Описание
 
-**WME Organic Blob** — это инструмент для работы с геометрией в **Waze Map Editor (WME)**, построенный на базе официального **WME SDK** и библиотеки **Turf.js**. Скрипт добавляет вкладку **📦 Organic Blob** в левую панель скриптов WME и автоматически отображает нужные инструменты при выделении подходящего объекта. Позволяет подгонять форму Junction Box под дороги, копировать и вставлять настройки маршрутов JB, изменять форму полигонов (мест, примечаний к карте, школьных зон) и создавать POI для круговых развязок в один клик.
+**WME Organic Blob** — это инструмент для работы с геометрией в **Waze Map Editor (WME)**, построенный на базе официального **WME SDK** и библиотеки **Turf.js**. Скрипт добавляет вкладку **📦 Organic Blob** в левую панель скриптов WME и автоматически отображает нужные инструменты при выделении подходящего объекта. Позволяет подгонять форму Junction Box под дороги, копировать и вставлять настройки маршрутов JB, изменять форму полигонов (мест, примечаний к карте, школьных зон), сглаживать углы полигональных мест и создавать POI для круговых развязок в один клик.
 
 ### ✨ Возможности
 
@@ -130,6 +132,8 @@ Reshaping a Junction Box is **only possible while creating it — before saving*
   * Корректно укорачивает крайние концы сегментов для Школьных зон.
 
   * Автоматически добавляет категорию `JUNCTION_INTERCHANGE` при подгонке POI развязки.
+
+* **Сгладить (только для полигональных Мест):** Аккуратно сглаживает углы выбранного полигонального места с радиусом не более `5м`, сохраняя его общую форму и прямые стороны.
 
 * **Сдвиг краев (`➖` Уменьшить / `➕` Увеличить):** Позволяет равномерно сжать или расширить любой выбранный полигон на заданное расстояние в метрах (шаг от `0.5м`, по умолчанию `1м`).
 

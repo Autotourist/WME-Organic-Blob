@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WME Organic Blob
 // @namespace    https://github.com/Autotourist/WME-Organic-Blob
-// @version      2026.12.18.1
+// @version      2026.12.18.2
 // @license      GPL-3.0-or-later
 // @description  Fit JBs to shape, create POIs, and reshape areas in WME
 // @author       Autotourist
@@ -27,7 +27,7 @@
 
     let jbToolsDiv, btnJB, btnCopyJB, btnPasteJB;
     let raPoiDiv, chkOuterEdge, sliderOffset, lblOffset, btnCreatePoi;
-    let venueToolsDiv, btnReshapeVenue;
+    let venueToolsDiv, btnReshapeVenue, btnSmoothVenue;
 
     let jbBackup = null;
     let lang = 'en';
@@ -44,6 +44,7 @@
             outerEdge: 'Outer edge',
             offset: 'Offset:',
             reshapePoi: 'Reshape Area',
+            smoothVenue: 'Smooth',
             scaleShape: 'Scale edges',
             shrink: 'Shrink',
             expand: 'Expand',
@@ -60,6 +61,8 @@
             pasted: '<b style="color:#2ca02c">✅ Pasted: {0}/{1} routes.</b>',
             jbPasteWarning: 'Be sure to check all routes and instructions after pasting copied routes and instructions.',
             fitted: '<b style="color:#2ca02c">✅ Shape fitted!</b>',
+            smoothed: '<b style="color:#2ca02c">✅ Corners smoothed!</b>',
+            smoothError: '<b style="color:#d62728">⚠️ Cannot smooth this shape!</b>',
             noSegments: '<b style="color:#d62728">⚠️ No segments entirely inside!</b>',
             poiCreated: '<b style="color:#2ca02c">✅ POI Created!</b>',
             conflict: 'Script Conflict',
@@ -80,6 +83,7 @@
             outerEdge: 'Край снаружи',
             offset: 'Отступ:',
             reshapePoi: 'Подогнать Место',
+            smoothVenue: 'Сгладить',
             scaleShape: 'Сдвиг краев',
             shrink: 'Уменьшить',
             expand: 'Увеличить',
@@ -96,6 +100,8 @@
             pasted: '<b style="color:#2ca02c">✅ Вставлено: {0}/{1} маршрутов.</b>',
             jbPasteWarning: 'Обязательно проверьте маршруты и указания после вставки скопированных маршрутов и указаний.',
             fitted: '<b style="color:#2ca02c">✅ Форма подогнана!</b>',
+            smoothed: '<b style="color:#2ca02c">✅ Углы сглажены!</b>',
+            smoothError: '<b style="color:#d62728">⚠️ Не удалось сгладить форму!</b>',
             noSegments: '<b style="color:#d62728">⚠️ Внутри нет целых сегментов!</b>',
             poiCreated: '<b style="color:#2ca02c">✅ Место создано!</b>',
             conflict: 'Конфликт скриптов',
@@ -174,6 +180,8 @@
             .sb-btn:disabled { background: #ccc; cursor: not-allowed; }
             .sb-btn-jb { background: #16a085; }
             .sb-btn-jb:hover:not(:disabled) { background: #12876f; }
+            .sb-btn-smooth { background: #27ae60; }
+            .sb-btn-smooth:hover:not(:disabled) { background: #219150; }
             .sb-btn-sm { background: #f4f6f8; border: 1px solid #dcdcdc; padding: 6px; border-radius: 6px; flex: 1; cursor: pointer; }
             .sb-btn-sm:hover:not(:disabled) { background: #e2e6ea; }
             .sb-flex { display: flex; gap: 6px; align-items: center; }
@@ -345,6 +353,14 @@
         btnReshapeVenue.onclick = () => processSmartShape();
         venueToolsDiv.appendChild(btnReshapeVenue);
 
+        btnSmoothVenue = document.createElement('button');
+        btnSmoothVenue.className = 'sb-btn sb-btn-smooth';
+        btnSmoothVenue.style.marginTop = '8px';
+        btnSmoothVenue.style.display = 'none';
+        btnSmoothVenue.innerText = t('smoothVenue');
+        btnSmoothVenue.onclick = smoothSelectedVenue;
+        venueToolsDiv.appendChild(btnSmoothVenue);
+
         let scaleRow = document.createElement('div');
         scaleRow.className = 'sb-flex';
         scaleRow.style.marginTop = '8px';
@@ -481,6 +497,7 @@
             const selection = sdk.Editing.getSelection();
             jbToolsDiv.style.display = 'none';
             venueToolsDiv.style.display = 'none';
+            if (btnSmoothVenue) btnSmoothVenue.style.display = 'none';
             raPoiDiv.style.display = 'none';
             if (btnPasteJB) btnPasteJB.disabled = !jbBackup;
 
@@ -560,6 +577,9 @@
                 if (type === 'permanentHazard') statusT = t('hzReady');
 
                 venueToolsDiv.style.display = 'block';
+                if (btnSmoothVenue) {
+                    btnSmoothVenue.style.display = (type === 'venue') ? 'block' : 'none';
+                }
                 setStatus(statusT);
                 return;
             }
@@ -774,6 +794,116 @@
             }
         }
         return false;
+    }
+
+    function smoothSelectedVenue() {
+        const W = unsafeWindow.W;
+        const selection = sdk.Editing.getSelection();
+        if (!selection || !selection.ids || selection.ids.length === 0) return;
+        if (selection.objectType !== 'venue') return;
+
+        const objId = selection.ids[0];
+        const nativeObj = W.model.venues.getObjectById(objId);
+        if (!nativeObj) return;
+
+        let objGeo = null;
+        try {
+            objGeo = nativeObj.attributes.geoJSONGeometry || (nativeObj.geometry ? W.userscripts.toGeoJSONGeometry(nativeObj.geometry) : null);
+        } catch(e) {
+            setStatus(t('smoothError'));
+            return;
+        }
+
+        if (!objGeo || (objGeo.type !== 'Polygon' && objGeo.type !== 'MultiPolygon')) {
+            setStatus(t('smoothError'));
+            return;
+        }
+
+        let ring = null;
+        if (objGeo.type === 'Polygon' && objGeo.coordinates && objGeo.coordinates[0]) {
+            ring = objGeo.coordinates[0];
+        } else if (objGeo.type === 'MultiPolygon' && objGeo.coordinates && objGeo.coordinates[0] && objGeo.coordinates[0][0]) {
+            ring = objGeo.coordinates[0][0];
+        }
+
+        if (!ring || ring.length < 4) {
+            setStatus(t('smoothError'));
+            return;
+        }
+
+        const pts = ring.slice();
+        const first = pts[0];
+        const last = pts[pts.length - 1];
+        if (first[0] === last[0] && first[1] === last[1]) {
+            pts.pop();
+        }
+
+        const n = pts.length;
+        if (n < 3) {
+            setStatus(t('smoothError'));
+            return;
+        }
+
+        const MAX_RADIUS_M = 5.0;
+        const ARC_STEPS = 5;
+        const smoothedRing = [];
+
+        for (let i = 0; i < n; i++) {
+            const prev = pts[(i - 1 + n) % n];
+            const curr = pts[i];
+            const next = pts[(i + 1) % n];
+
+            const len1 = turf.distance(prev, curr, { units: 'meters' });
+            const len2 = turf.distance(curr, next, { units: 'meters' });
+
+            const b1 = turf.bearing(prev, curr);
+            const b2 = turf.bearing(curr, next);
+            let diff = Math.abs(b2 - b1);
+            if (diff > 180) diff = 360 - diff;
+
+            if (diff < 12 || len1 < 0.5 || len2 < 0.5) {
+                smoothedRing.push(curr);
+                continue;
+            }
+
+            const radius = Math.min(MAX_RADIUS_M, len1 * 0.35, len2 * 0.35);
+            const bIn = turf.bearing(curr, prev);
+            const bOut = turf.bearing(curr, next);
+
+            const pA = turf.destination(curr, radius, bIn, { units: 'meters' }).geometry.coordinates;
+            const pB = turf.destination(curr, radius, bOut, { units: 'meters' }).geometry.coordinates;
+
+            for (let s = 0; s <= ARC_STEPS; s++) {
+                const u = s / ARC_STEPS;
+                const inv = 1 - u;
+                const lon = inv * inv * pA[0] + 2 * inv * u * curr[0] + u * u * pB[0];
+                const lat = inv * inv * pA[1] + 2 * inv * u * curr[1] + u * u * pB[1];
+                smoothedRing.push([lon, lat]);
+            }
+        }
+
+        if (smoothedRing.length < 3) {
+            setStatus(t('smoothError'));
+            return;
+        }
+
+        smoothedRing.push([smoothedRing[0][0], smoothedRing[0][1]]);
+
+        const newGeoJson = { type: 'Polygon', coordinates: [smoothedRing] };
+        const newOlGeom = W.userscripts.toOLGeometry(newGeoJson);
+
+        let updated = false;
+        if (sdk.DataModel && sdk.DataModel.Venues && typeof sdk.DataModel.Venues.updateVenue === 'function') {
+            try {
+                sdk.DataModel.Venues.updateVenue({ venueId: objId.toString(), geometry: newGeoJson });
+                updated = true;
+            } catch(e) {}
+        }
+        if (!updated) {
+            safeUpdateFeatureGeometry(nativeObj, newGeoJson, newOlGeom);
+        }
+
+        setStatus(t('smoothed'));
     }
 
     function scaleSelectedFeature(offsetDist) {
