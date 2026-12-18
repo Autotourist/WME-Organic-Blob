@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WME Organic Blob
 // @namespace    https://github.com/Autotourist/WME-Organic-Blob
-// @version      2026.12.13.1
+// @version      2026.12.18.1
 // @license      GPL-3.0-or-later
 // @description  Fit JBs to shape, create POIs, and reshape areas in WME
 // @author       Autotourist
@@ -58,6 +58,7 @@
             copied: '<b style="color:#2ca02c">✅ Copied: {0} routes.</b>',
             jbNoRoutes: '<b style="color:#d62728">⚠️ No routes found!</b><br><span style="font-size:10px; color:#777;">(Omni-scan found {1} raw turns, 0 matched JB)</span>',
             pasted: '<b style="color:#2ca02c">✅ Pasted: {0}/{1} routes.</b>',
+            jbPasteWarning: 'Be sure to check all routes and instructions after pasting copied routes and instructions.',
             fitted: '<b style="color:#2ca02c">✅ Shape fitted!</b>',
             noSegments: '<b style="color:#d62728">⚠️ No segments entirely inside!</b>',
             poiCreated: '<b style="color:#2ca02c">✅ POI Created!</b>',
@@ -93,6 +94,7 @@
             copied: '<b style="color:#2ca02c">✅ Скопировано: {0} маршрутов.</b>',
             jbNoRoutes: '<b style="color:#d62728">⚠️ Маршруты не найдены!</b><br><span style="font-size:10px; color:#777;">(Omni-scan нашел {1} маневров, но ни один не подошел к JB)</span>',
             pasted: '<b style="color:#2ca02c">✅ Вставлено: {0}/{1} маршрутов.</b>',
+            jbPasteWarning: 'Обязательно проверьте маршруты и указания после вставки скопированных маршрутов и указаний.',
             fitted: '<b style="color:#2ca02c">✅ Форма подогнана!</b>',
             noSegments: '<b style="color:#d62728">⚠️ Внутри нет целых сегментов!</b>',
             poiCreated: '<b style="color:#2ca02c">✅ Место создано!</b>',
@@ -1691,7 +1693,8 @@
                 }
             });
 
-            setStatus(t('pasted', restoredCount, jbBackup.turns.length));
+            setStatus(t('pasted', restoredCount, jbBackup.turns.length) + `<div style="margin-top:6px; color:#b06000; font-weight:600;">⚠️ ${t('jbPasteWarning')}</div>`);
+            alert(t('jbPasteWarning'));
         } catch (e) {
             console.error("WME Organic Blob pasteJBProps Error:", e);
             setStatus(t('errPaste') + '<br><span style="font-size:10px; color:#777;">' + e.message + '</span>');

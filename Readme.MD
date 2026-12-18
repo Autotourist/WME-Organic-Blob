@@ -81,6 +81,8 @@ Reshaping a Junction Box is **only possible while creating it — before saving*
 5. Click **💾 Paste** to restore the previously copied name and turn/route properties, then **save** your changes in WME.
 
 > ⚠️ **Important:** Do **not** reload the page while recreating a JB! All copied properties are stored temporarily in the script's memory and will be lost upon page refresh. Always paste the properties into the new JB and save it first.
+>
+> ⚠️ **Warning:** Be sure to check all routes and instructions after pasting copied routes and instructions.
 
 ### 🚀 Installation
 
@@ -168,6 +170,8 @@ Reshaping a Junction Box is **only possible while creating it — before saving*
 5. Нажмите **💾 Вставить**, чтобы вернуть ранее скопированные свойства и маршруты, и **сохраните** JB в WME.
 
 > ⚠️ **Важно:** Если вы перезагрузите страницу в момент пересоздания JB, все скопированные свойства в памяти скрипта удалятся. Поэтому сначала обязательно вставьте свойства в новый JB и сохраните его.
+>
+> ⚠️ **Предупреждение:** Обязательно проверьте маршруты и указания после вставки скопированных маршрутов и указаний.
 
 ### 🚀 Установка
 
